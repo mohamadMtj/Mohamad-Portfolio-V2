@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import { getDictionary } from "@/lib/locales";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
+import { LocaleOverrideProvider } from "@/context/LocaleOverrideContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,9 +30,11 @@ export default function EnglishRootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-en antialiased flex min-h-screen flex-col`}
       >
-        <Header dict={dict} locale="en" alternateHref="/" />
-        <div className="flex-1">{children}</div>
-        <Footer dict={dict} locale="en" />
+        <LocaleOverrideProvider defaultAlternateHref="/">
+          <Header dict={dict} locale="en" alternateHref="/" />
+          <div className="flex-1">{children}</div>
+          <Footer dict={dict} locale="en" />
+        </LocaleOverrideProvider>
       </body>
     </html>
   );
