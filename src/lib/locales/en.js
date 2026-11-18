@@ -89,6 +89,16 @@ export const en = {
     datePeriod: "Timeline",
     category: "Category",
   },
+  skillsPage: {
+    eyebrow: "Stack & Capabilities",
+    title: "Skills & Technologies",
+    description: "A comprehensive catalog of technical skills, programming languages, databases, and engineering tools.",
+    featuredBadge: "Featured",
+    proficiencyLabel: "Proficiency",
+    emptyTitle: "Skills Catalog in Preparation",
+    emptyDescription: "Technical skill categories, competencies, and toolings are being finalized. In the meantime, explore recent source code and activity on GitHub.",
+    emptyAction: "Visit GitHub Profile",
+  },
   notFound: {
     title: "Page Not Found",
     description: "Sorry, the page you are looking for does not exist or has been moved.",

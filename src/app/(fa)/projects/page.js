@@ -2,6 +2,7 @@ import { getDictionary } from "@/lib/locales";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
+import { SetAlternateHref } from "@/components/common/SetAlternateHref";
 
 export const metadata = {
   title: "پروژه‌ها | محمد متقی",
@@ -14,6 +15,7 @@ export default function PersianProjectsPage() {
 
   return (
     <main className="py-16 sm:py-24">
+      <SetAlternateHref href="/en/projects" />
       <Container className="flex flex-col gap-10">
         <SectionHeading
           as="h1"
