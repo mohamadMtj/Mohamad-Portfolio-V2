@@ -20,6 +20,9 @@ export const fa = {
     label: "English",
     badge: "EN",
   },
+  footer: {
+    copyright: "© ۱۴۰۵ محمد متقی. تمامی حقوق محفوظ است.",
+  },
 };
 
 export default fa;

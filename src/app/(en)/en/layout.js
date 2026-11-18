@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
+import { getDictionary } from "@/lib/locales";
+import { Header } from "@/components/common/Header";
+import { Footer } from "@/components/common/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,12 +22,16 @@ export const metadata = {
 };
 
 export default function EnglishRootLayout({ children }) {
+  const dict = getDictionary("en");
+
   return (
     <html lang="en" dir="ltr" data-theme="dark" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-en antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-en antialiased flex min-h-screen flex-col`}
       >
-        {children}
+        <Header dict={dict} locale="en" alternateHref="/" />
+        <div className="flex-1">{children}</div>
+        <Footer dict={dict} locale="en" />
       </body>
     </html>
   );

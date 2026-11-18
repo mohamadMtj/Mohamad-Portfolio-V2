@@ -20,6 +20,9 @@ export const en = {
     label: "فارسی",
     badge: "فا",
   },
+  footer: {
+    copyright: "© 2026 Mohamad Motaghi. All rights reserved.",
+  },
 };
 
 export default en;

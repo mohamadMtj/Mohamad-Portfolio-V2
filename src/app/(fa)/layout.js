@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
+import { getDictionary } from "@/lib/locales";
+import { Header } from "@/components/common/Header";
+import { Footer } from "@/components/common/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,12 +22,16 @@ export const metadata = {
 };
 
 export default function PersianRootLayout({ children }) {
+  const dict = getDictionary("fa");
+
   return (
     <html lang="fa" dir="rtl" data-theme="dark" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-fa antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-fa antialiased flex min-h-screen flex-col`}
       >
-        {children}
+        <Header dict={dict} locale="fa" alternateHref="/en" />
+        <div className="flex-1">{children}</div>
+        <Footer dict={dict} locale="fa" />
       </body>
     </html>
   );
