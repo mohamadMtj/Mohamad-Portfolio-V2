@@ -1,26 +1,20 @@
 import { getDictionary } from "@/lib/locales";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
+import { HeroSection } from "@/components/home/HeroSection";
+import { AboutSection } from "@/components/home/AboutSection";
+import { FeaturedProjectsSection } from "@/components/home/FeaturedProjectsSection";
+import { SkillsSection } from "@/components/home/SkillsSection";
+import { CtaSection } from "@/components/home/CtaSection";
 
 export default function EnglishHomePage() {
   const dict = getDictionary("en");
 
   return (
-    <main className="py-16">
-      <Container className="flex flex-col gap-8">
-        <section className="py-12">
-          <div className="mb-4">
-            <Badge variant="primary">English Shell (LTR)</Badge>
-          </div>
-          <SectionHeading
-            eyebrow="Phase 2.3 Architecture"
-            title={dict.siteTitle}
-            description={dict.siteDescription}
-            align="start"
-          />
-        </section>
-      </Container>
+    <main>
+      <HeroSection dict={dict} locale="en" />
+      <AboutSection dict={dict} locale="en" />
+      <FeaturedProjectsSection dict={dict} locale="en" />
+      <SkillsSection dict={dict} locale="en" />
+      <CtaSection dict={dict} locale="en" />
     </main>
   );
 }
