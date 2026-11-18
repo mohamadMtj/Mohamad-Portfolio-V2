@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==============================================================================
+   Typography: Self-Hosted Variable Font (Vazirmatn)
+   ============================================================================== */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn[wght].woff2") format("woff2-variations"),
+       url("/fonts/Vazirmatn[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ==============================================================================
+   Mohamad_MTJ Portfolio V2 - Design Tokens & Theme Architecture (Phase 2.1)
+   Approved Palette:
+   - Background: #080B18
+   - Surface: #10162A
+   - Primary Violet: #8B5CF6
+   - Secondary Blue: #4F7CFF
+   - Text: #F4F6FF
+   - Muted Text: #AAB3C8
+   - Accent: #38BDF8
+   - Border: #26304A
+   ============================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Font Variables */
+  --font-vazirmatn: "Vazirmatn", system-ui, -apple-system, sans-serif;
+
+  /* Surface & Background */
+  --bg-base: #080b18;
+  --bg-surface: #10162a;
+  --bg-surface-elevated: #161d36;
+  --bg-surface-hover: #1a2342;
+
+  /* Brand Colors & Accents */
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c3aed;
+  --color-primary-muted: rgba(139, 92, 246, 0.15);
+  --color-secondary: #4f7cff;
+  --color-secondary-hover: #3b82f6;
+  --color-secondary-muted: rgba(79, 124, 255, 0.15);
+  --color-accent: #38bdf8;
+  --color-accent-muted: rgba(56, 189, 248, 0.15);
+
+  /* Typography / Text */
+  --text-primary: #f4f6ff;
+  --text-muted: #aab3c8;
+  --text-inverted: #080b18;
+
+  /* Borders & Dividers */
+  --border-subtle: #26304a;
+  --border-strong: #3b4868;
+  --border-focus: #8b5cf6;
+
+  /* Shadows & Glows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+  --glow-primary: 0 0 24px -4px rgba(139, 92, 246, 0.35);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="light"] {
+  /* Surface & Background */
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-surface-hover: #e2e8f0;
+
+  /* Brand Colors & Accents */
+  --color-primary: #7c3aed;
+  --color-primary-hover: #6d28d9;
+  --color-primary-muted: rgba(124, 58, 237, 0.1);
+  --color-secondary: #2563eb;
+  --color-secondary-hover: #1d4ed8;
+  --color-secondary-muted: rgba(37, 99, 235, 0.1);
+  --color-accent: #0284c7;
+  --color-accent-muted: rgba(2, 132, 199, 0.1);
+
+  /* Typography / Text */
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --text-inverted: #f8fafc;
+
+  /* Borders & Dividers */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #7c3aed;
+
+  /* Shadows & Glows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --glow-primary: 0 0 20px -4px rgba(124, 58, 237, 0.2);
 }
+
+/* ==============================================================================
+   Tailwind CSS v4 Theme Registration
+   ============================================================================== */
+
+@theme {
+  --color-background: var(--bg-base);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-surface-hover: var(--bg-surface-hover);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-muted: var(--color-primary-muted);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-secondary-muted: var(--color-secondary-muted);
+
+  --color-accent: var(--color-accent);
+  --color-accent-muted: var(--color-accent-muted);
+
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-muted);
+
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-focus: var(--border-focus);
+
+  --font-sans: var(--font-vazirmatn), var(--font-geist-sans), system-ui, sans-serif;
+  --font-fa: var(--font-vazirmatn), system-ui, sans-serif;
+  --font-en: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ==============================================================================
+   Global Base Styles & Accessibility
+   ============================================================================== */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Accessibility: Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
