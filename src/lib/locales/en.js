@@ -65,6 +65,14 @@ export const en = {
       secondaryAction: "Direct Email",
     },
   },
+  projectsPage: {
+    eyebrow: "Portfolio & Works",
+    title: "Software Projects",
+    description: "A showcase of engineered software systems, modular architectures, and applications.",
+    emptyTitle: "Projects in Preparation",
+    emptyDescription: "Project documentation, architecture breakdowns, and live previews are being finalized. In the meantime, explore recent source code and activity on GitHub.",
+    emptyAction: "Visit GitHub Profile",
+  },
   notFound: {
     title: "Page Not Found",
     description: "Sorry, the page you are looking for does not exist or has been moved.",

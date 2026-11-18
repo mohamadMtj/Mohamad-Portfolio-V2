@@ -1,14 +1,15 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Reusable section heading component with semantic <h2>, optional eyebrow label,
- * optional description, and responsive logical alignment (start / center).
+ * Reusable section heading component with semantic heading (defaults to <h2>),
+ * optional eyebrow label, optional description, and responsive logical alignment (start / center).
  *
  * @param {Object} props
  * @param {React.ReactNode} [props.title] - Section heading title
  * @param {React.ReactNode} [props.eyebrow] - Small uppercase category/kicker badge or text
  * @param {React.ReactNode} [props.description] - Supporting descriptive text
  * @param {"start"|"center"} [props.align="start"] - Alignment (respects RTL/LTR)
+ * @param {"h1"|"h2"} [props.as="h2"] - Semantic heading tag to render
  * @param {string} [props.className] - Additional wrapper CSS classes
  * @param {React.ReactNode} [props.children] - Alternative or additional heading content
  */
@@ -17,12 +18,14 @@ export function SectionHeading({
   eyebrow,
   description,
   align = "start",
+  as: Component = "h2",
   className = "",
   children,
   ...props
 }) {
   const isCenter = align === "center";
   const headingText = title || children;
+  const HeadingTag = Component === "h1" ? "h1" : "h2";
 
   return (
     <div
@@ -39,9 +42,9 @@ export function SectionHeading({
         </span>
       )}
       {headingText && (
-        <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+        <HeadingTag className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
           {headingText}
-        </h2>
+        </HeadingTag>
       )}
       {description && (
         <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">
