@@ -27,8 +27,8 @@ export function LanguageSwitcher({
   const destinationBadge = isFa ? "EN" : "فا";
 
   const sharedClasses = cn(
-    "inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors",
-    "hover:border-border-strong hover:bg-surface-hover",
+    "inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface-glass/80 backdrop-blur-md px-3 py-1 text-xs font-medium text-foreground transition-all duration-200",
+    "hover:border-border-strong hover:bg-surface-elevated/70",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
     className
   );

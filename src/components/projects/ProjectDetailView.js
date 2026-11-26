@@ -156,12 +156,12 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
       <header className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-2.5">
           {project.category?.name && (
-            <Badge variant="primary" className="text-xs px-3 py-1 font-semibold">
+            <Badge variant="glow" className="text-xs px-3 py-1 font-semibold">
               {project.category.name}
             </Badge>
           )}
           {timeline && (
-            <span className="text-xs text-muted flex items-center gap-1 font-mono">
+            <span className="text-xs text-muted flex items-center gap-1 ltr:font-mono rtl:font-fa">
               <span>•</span>
               <span>{timeline}</span>
             </span>
@@ -169,7 +169,7 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
         </div>
 
         {/* The single semantic <h1> for the page */}
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+        <h1 className="font-editorial text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
           {project.title}
         </h1>
 
@@ -187,7 +187,7 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-foreground shadow-sm transition-colors duration-150 hover:bg-primary-hover active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground glow-subtle-violet transition-all duration-200 hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <span>{t?.liveDemo || (isRtl ? "مشاهده دمو زنده" : "Live Demo")}</span>
                 <svg
@@ -211,7 +211,7 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl border border-border bg-transparent px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover active:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl border border-border/80 bg-surface-glass backdrop-blur-sm px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-elevated active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <svg
                   className="h-4 w-4"
@@ -255,7 +255,7 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
             {project.technologies.map((tech) => (
               <Badge
                 key={tech.id || tech.name}
-                variant="muted"
+                variant="tech"
                 className="px-3 py-1 text-xs sm:text-sm font-medium"
               >
                 {tech.name}
@@ -271,7 +271,7 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
           <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             {t?.overview || (isRtl ? "مرور کلی و شرح پروژه" : "Overview & Case Study")}
           </h2>
-          <div className="rounded-2xl border border-border/60 bg-surface/50 p-6 sm:p-8">
+          <div className="rounded-2xl border border-border/60 bg-surface-glass backdrop-blur-sm p-6 sm:p-8 shadow-sm">
             <SafeContent content={project.fullContent} />
           </div>
         </section>
@@ -285,7 +285,7 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {project.gallery.map((item, idx) => (
-              <Card key={idx} className="overflow-hidden p-0">
+              <Card key={idx} variant="glass" className="overflow-hidden p-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.url}
@@ -313,7 +313,7 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
           {project.previousProject ? (
             <Link
               href={`${projectsHref}/${project.previousProject.slug}`}
-              className="group flex flex-col p-4 rounded-xl border border-border bg-surface hover:bg-surface-hover hover:border-primary/50 transition-colors"
+              className="group flex flex-col p-4 rounded-xl border border-border/70 bg-surface-glass backdrop-blur-sm hover:bg-surface-elevated hover:border-primary/50 transition-all duration-200"
             >
               <span className="text-xs font-medium text-muted flex items-center gap-1.5">
                 <svg
@@ -344,7 +344,7 @@ export function ProjectDetailView({ project, dict, locale = "fa" }) {
           {project.nextProject ? (
             <Link
               href={`${projectsHref}/${project.nextProject.slug}`}
-              className="group flex flex-col items-end sm:text-end p-4 rounded-xl border border-border bg-surface hover:bg-surface-hover hover:border-primary/50 transition-colors"
+              className="group flex flex-col items-end sm:text-end p-4 rounded-xl border border-border/70 bg-surface-glass backdrop-blur-sm hover:bg-surface-elevated hover:border-primary/50 transition-all duration-200"
             >
               <span className="text-xs font-medium text-muted flex items-center gap-1.5">
                 <span>

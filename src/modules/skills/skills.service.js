@@ -1,6 +1,7 @@
 import {
   isLanguageEnabled,
   findPublishedSkillCategoriesWithSkills,
+  findPublicTechnologies,
 } from "./skills.repository.js";
 
 /**
@@ -117,4 +118,27 @@ export async function getSkillsCatalog(locale) {
     categories,
     totalSkills,
   };
+}
+
+/**
+ * Retrieves normalized public Technology records from the CMS.
+ *
+ * @returns {Promise<Array<{name: string, slug: string, icon: string|null, category: string|null}>>}
+ */
+export async function getPublicTechnologies() {
+  try {
+    const rows = await findPublicTechnologies();
+    if (!Array.isArray(rows) || rows.length === 0) return [];
+    return rows
+      .filter((t) => typeof t?.name === "string" && t.name.trim())
+      .map((t) => ({
+        name: t.name.trim(),
+        slug: t.slug,
+        icon: t.icon || null,
+        category: t.category || null,
+      }));
+  } catch (err) {
+    console.error("[skills.service] Failed to read public technologies:", err?.message);
+    return [];
+  }
 }

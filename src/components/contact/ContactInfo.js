@@ -1,40 +1,73 @@
-import { Card } from "@/components/ui/Card";
+import { SocialLinks } from "@/components/common/SocialLinks";
+import { buildGmailComposeUrl, sanitizePublicEmail } from "@/lib/email";
 
 /**
- * Direct Contact Information Display (Server Component).
- * Displays verified direct channels: official email and GitHub profile.
+ * Minimal Split Contact Introduction & Direct Channels (Server Component).
+ * Displays eyebrow, primary heading, concise invitation, subtle abstract geometric accent,
+ * dynamic Gmail Compose email link, and CMS social profiles.
  *
  * @param {Object} props
  * @param {Object} props.dict - Dictionary namespace for contactPage (dict.contactPage)
  * @param {"fa"|"en"} [props.locale="fa"] - Active locale
+ * @param {Array} [props.socialLinks] - Public social links from CMS
+ * @param {string|null} [props.email=null] - Public contact email from CMS profile
  */
-export function ContactInfo({ dict, locale = "fa" }) {
+export function ContactInfo({ dict, locale = "fa", socialLinks, email = null }) {
   const isFa = locale === "fa";
 
-  const email = "mohamadmtj3781@gmail.com";
-  const githubUrl = "https://github.com/mohamadMtj";
+  const validEmail = sanitizePublicEmail(email);
+  const gmailHref = buildGmailComposeUrl(validEmail);
 
   return (
-    <Card className="flex flex-col gap-6 p-6 sm:p-8">
-      <div className="flex flex-col gap-1.5 border-b border-border/60 pb-3">
-        <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-          {dict?.infoTitle || (isFa ? "راه‌های ارتباط مستقیم" : "Direct Channels")}
-        </h2>
-        {dict?.infoDescription && (
-          <p className="text-sm leading-relaxed text-muted">{dict.infoDescription}</p>
+    <div className="relative flex flex-col gap-8">
+      {/* Subtle Restrained Abstract Geometric Detail */}
+      <div
+        className="pointer-events-none absolute -top-8 start-0 -z-10 h-44 w-44 select-none opacity-65 sm:h-52 sm:w-52"
+        aria-hidden="true"
+      >
+        <div className="absolute inset-0 rounded-full bg-accent/10 blur-2xl" />
+        <svg
+          viewBox="0 0 200 200"
+          fill="none"
+          className="h-full w-full text-border-strong/60"
+        >
+          <circle cx="84" cy="84" r="68" stroke="currentColor" strokeWidth="1" strokeDasharray="3 5" />
+          <circle cx="84" cy="84" r="44" stroke="currentColor" strokeWidth="1" opacity="0.7" />
+          <circle cx="132" cy="36" r="3.5" className="fill-accent" opacity="0.85" />
+        </svg>
+      </div>
+
+      {/* Introduction Copy */}
+      <div className="flex flex-col gap-4">
+        <div className="inline-flex items-center gap-2.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            {dict?.eyebrow || (isFa ? "ارتباط و همکاری" : "GET IN TOUCH")}
+          </span>
+        </div>
+
+        <h1 className="font-editorial text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl leading-[1.14]">
+          {dict?.title || (isFa ? "بیایید با هم همکاری کنیم" : "Let's Work Together")}
+        </h1>
+
+        {dict?.description && (
+          <p className="max-w-md text-base leading-relaxed text-text-secondary sm:text-[17px]">
+            {dict.description}
+          </p>
         )}
       </div>
 
-      <div className="flex flex-col gap-5">
-        {/* Email Channel */}
-        <div className="flex items-start gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-elevated text-primary shadow-sm">
+      {/* Direct Contact Channels */}
+      <div className="flex flex-col gap-6 border-t border-border/70 pt-6">
+        {/* Email Channel (Gmail Compose) */}
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition-colors">
             <svg
-              className="h-5 w-5"
+              className="h-5 w-5 text-accent"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
-              strokeWidth={1.5}
+              strokeWidth={1.6}
               aria-hidden="true"
             >
               <path
@@ -44,63 +77,42 @@ export function ContactInfo({ dict, locale = "fa" }) {
               />
             </svg>
           </div>
-          <div className="flex flex-col gap-0.5">
-            <span className="text-xs font-medium text-muted">
-              {dict?.emailChannelLabel || (isFa ? "آدرس ایمیل مستقیم" : "Direct Email")}
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <span className="text-xs font-medium text-text-muted">
+              {dict?.emailChannelLabel || (isFa ? "ایمیل مستقیم" : "Direct Email")}
             </span>
-            <a
-              href={`mailto:${email}`}
-              className="text-sm font-semibold text-foreground transition-colors hover:text-primary break-all"
-            >
-              {email}
-            </a>
+            {gmailHref ? (
+              <a
+                href={gmailHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  isFa
+                    ? `ارسال ایمیل به ${validEmail} با جیمیل (در تب جدید باز می‌شود)`
+                    : `Compose email to ${validEmail} in Gmail (opens in new tab)`
+                }
+                className="text-sm font-semibold text-foreground transition-colors hover:text-accent break-all rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+              >
+                {validEmail}
+              </a>
+            ) : (
+              <span className="text-sm font-medium text-text-muted">
+                {isFa
+                  ? "ایمیل مستقیم هنوز در پروفایل ثبت نشده است."
+                  : "Direct email is not configured yet."}
+              </span>
+            )}
           </div>
         </div>
 
-        {/* GitHub Channel */}
-        <div className="flex items-start gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-elevated text-secondary shadow-sm">
-            <svg
-              className="h-5 w-5 fill-current"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-              />
-            </svg>
-          </div>
-          <div className="flex flex-col gap-0.5">
-            <span className="text-xs font-medium text-muted">
-              {dict?.githubChannelLabel || (isFa ? "مخزن کدها و فعالیت‌ها" : "GitHub Profile")}
-            </span>
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-primary"
-            >
-              <span>mohamadMtj</span>
-              <svg
-                className="h-3.5 w-3.5 opacity-60"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                />
-              </svg>
-            </a>
-          </div>
+        {/* Social Links */}
+        <div className="flex flex-col gap-2.5">
+          <span className="text-xs font-medium text-text-muted">
+            {dict?.socialChannelLabel || (isFa ? "شبکه‌های اجتماعی" : "Social Profiles")}
+          </span>
+          <SocialLinks links={socialLinks} locale={locale} variant="hero" />
         </div>
       </div>
-    </Card>
+    </div>
   );
 }

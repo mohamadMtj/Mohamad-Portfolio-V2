@@ -1,54 +1,48 @@
 import { getDictionary } from "@/lib/locales";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SetAlternateHref } from "@/components/common/SetAlternateHref";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { MotionFadeIn } from "@/components/motion";
+import { getPublicProfileEmail, getPublicSocialLinks } from "@/modules/profile/profile.service";
 
 export const metadata = {
-  title: "تماس با من | محمد متقی",
+  title: "تماس با من | محمد متاجی ",
   description:
-    "راه‌های ارتباط مستقیم و فرم ارسال پیام برای گفت‌وگو پیرامون پروژه‌های نرم‌افزاری و همکاری فنی با محمد متقی.",
+    "راه‌های ارتباط مستقیم و فرم ارسال پیام برای گفت‌وگو پیرامون پروژه‌های نرم‌افزاری و همکاری فنی با محمد متاجی.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "تماس با من | محمد متقی",
+    title: "تماس با من | محمد متاجی",
     description:
-      "راه‌های ارتباط مستقیم و فرم ارسال پیام برای گفت‌وگو پیرامون پروژه‌های نرم‌افزاری و همکاری فنی با محمد متقی.",
+      "راه‌های ارتباط مستقیم و فرم ارسال پیام برای گفت‌وگو پیرامون پروژه‌های نرم‌افزاری و همکاری فنی با محمد متاجی.",
     type: "website",
     url: "/contact",
   },
 };
 
-export default function PersianContactPage() {
+export default async function PersianContactPage() {
   const dict = getDictionary("fa");
   const pageDict = dict?.contactPage;
+  const [socialLinks, publicEmail] = await Promise.all([
+    getPublicSocialLinks(),
+    getPublicProfileEmail(),
+  ]);
 
   return (
-    <main className="py-16 sm:py-24">
+    <main className="py-12 sm:py-16 lg:py-24 overflow-x-clip">
       <SetAlternateHref href="/en/contact" />
-      <Container className="flex flex-col gap-12 sm:gap-16">
-        {/* Main Heading (h1) */}
-        <SectionHeading
-          as="h1"
-          eyebrow={pageDict?.eyebrow}
-          title={pageDict?.title}
-          description={pageDict?.description}
-          align="start"
-        />
+      <Container>
+        {/* Minimal Split Contact: 40% Introduction / 60% Form */}
+        <div className="grid grid-cols-1 gap-10 md:gap-12 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16">
+          <MotionFadeIn viewport={false} duration={0.45}>
+            <ContactInfo dict={pageDict} locale="fa" socialLinks={socialLinks} email={publicEmail} />
+          </MotionFadeIn>
 
-        {/* Two-Column Responsive Layout */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
-          {/* Direct Channels (5 cols on lg) */}
-          <div className="lg:col-span-5">
-            <ContactInfo dict={pageDict} locale="fa" />
-          </div>
-
-          {/* Interactive Contact Form (7 cols on lg) */}
-          <div className="lg:col-span-7">
+          <MotionFadeIn viewport={false} delay={0.08} duration={0.45}>
             <ContactForm dict={pageDict} locale="fa" />
-          </div>
+          </MotionFadeIn>
         </div>
       </Container>
     </main>

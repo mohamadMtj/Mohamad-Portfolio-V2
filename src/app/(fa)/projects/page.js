@@ -3,15 +3,17 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { SetAlternateHref } from "@/components/common/SetAlternateHref";
+import { getPublishedProjects } from "@/modules/projects/projects.service";
 
 export const metadata = {
-  title: "پروژه‌ها | محمد متقی",
-  description: "گزیده‌ای از پروژه‌ها و سیستم‌های نرم‌افزاری توسعه‌یافته توسط محمد متقی.",
+  title: "پروژه‌ها | محمد متاجی",
+  description: "گزیده‌ای از پروژه‌ها و سیستم‌های نرم‌افزاری توسعه‌یافته توسط محمد متاجی.",
 };
 
-export default function PersianProjectsPage() {
+export default async function PersianProjectsPage() {
   const dict = getDictionary("fa");
   const projectsPage = dict?.projectsPage;
+  const projects = await getPublishedProjects("fa");
 
   return (
     <main className="py-16 sm:py-24">
@@ -24,7 +26,7 @@ export default function PersianProjectsPage() {
           description={projectsPage?.description}
           align="start"
         />
-        <ProjectsGrid projects={[]} dict={dict} />
+        <ProjectsGrid projects={projects} dict={dict} locale="fa" />
       </Container>
     </main>
   );

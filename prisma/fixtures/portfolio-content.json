@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "excludedCategories": [
+    "Admin",
+    "Session",
+    "LoginAttempt",
+    "ContactMessage",
+    "ActivityLog",
+    "Notification",
+    "Profile.phone",
+    "SecretsAndEnv"
+  ],
+  "requiredStaticAssets": [
+    "/images/profile.webp"
+  ],
+  "languages": [
+    {
+      "code": "fa",
+      "name": "فارسی",
+      "nativeName": "فارسی",
+      "direction": "rtl",
+      "isDefault": true,
+      "isEnabled": true,
+      "displayOrder": 1
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "direction": "ltr",
+      "isDefault": false,
+      "isEnabled": true,
+      "displayOrder": 2
+    }
+  ],
+  "mediaAssets": [
+    {
+      "fileName": "1795728837660-6898e249f6b9b498.jpg",
+      "originalName": "photo_2026-11-26_00-44-54.jpg",
+      "mimeType": "image/jpeg",
+      "fileSize": 273590,
+      "fileUrl": "/uploads/projects/1795728837660-6898e249f6b9b498.jpg",
+      "altText": null
+    }
+  ],
+  "profile": {
+    "email": "mohamadmtj3781@gmail.com",
+    "avatarFileUrl": null,
+    "avatarUrl": null,
+    "location": "Gorgan",
+    "isAvailableForHire": true,
+    "translations": [
+      {
+        "languageCode": "fa",
+        "fullName": "محمد متاجی",
+        "title": "توسعه‌دهنده فول‌استک",
+        "bio": "توسعه نرم‌افزار، مهندسی بک‌اند و هوش مصنوعی",
+        "aboutMarkdown": null
+      },
+      {
+        "languageCode": "en",
+        "fullName": "Mohamad Mataji",
+        "title": "Full-Stack Engineer",
+        "bio": "Software Development, Backend Engineering & Artificial Intelligence",
+        "aboutMarkdown": null
+      }
+    ],
+    "socialLinks": []
+  },
+  "projectCategories": [
+    {
+      "slug": "web-applications",
+      "displayOrder": 0,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "name": "وب‌اپلیکیشن‌ها",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "name": "Web Applications",
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Django",
+      "slug": "django",
+      "icon": "🎸",
+      "category": "Backend"
+    },
+    {
+      "name": "Docker",
+      "slug": "docker",
+      "icon": "🐳",
+      "category": "DevOps"
+    },
+    {
+      "name": "FastAPI",
+      "slug": "fastapi",
+      "icon": "🚀",
+      "category": "Backend"
+    },
+    {
+      "name": "Linux",
+      "slug": "linux",
+      "icon": "🐧",
+      "category": "Operating Systems"
+    },
+    {
+      "name": "Next.js",
+      "slug": "nextjs",
+      "icon": "▲",
+      "category": "Frontend/Backend"
+    },
+    {
+      "name": "Node.js",
+      "slug": "nodejs",
+      "icon": "🟢",
+      "category": "Backend"
+    },
+    {
+      "name": "PostgreSQL",
+      "slug": "postgresql",
+      "icon": "🐘",
+      "category": "Database"
+    },
+    {
+      "name": "React",
+      "slug": "react",
+      "icon": "⚛️",
+      "category": "Frontend"
+    },
+    {
+      "name": "Vite",
+      "slug": "vite",
+      "icon": "⚡",
+      "category": "Frontend"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "denj-digital-menu",
+      "categorySlug": "web-applications",
+      "featuredImageFileUrl": "/uploads/projects/1795728837660-6898e249f6b9b498.jpg",
+      "featuredImageUrl": null,
+      "demoUrl": "https://denj-cafe.ir/",
+      "githubUrl": "https://github.com/mohamadMtj/denj-digital-menu.git",
+      "isFeatured": true,
+      "displayOrder": 1,
+      "startDate": null,
+      "endDate": null,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "title": "منوی دیجیتال کافه‌رستوران دنج",
+          "shortDescription": "«طراحی و توسعه یک منوی دیجیتال برای کافه‌رستوران دنج با رابط کاربری فارسی و راست‌چین، با استفاده از React، Vite و FastAPI.»",
+          "fullContent": "منوی دیجیتال کافه‌رستوران دنج (Denj Digital Menu)\n\nمعرفی پروژه\n\nDenj Digital Menu یک سامانه منوی دیجیتال برای کافه‌رستوران دنج است که با هدف ارائه روشی مدرن، ساده و کاربردی برای مشاهده منو و آشنایی با محصولات طراحی و توسعه داده شده است.\n\nاین پروژه با تمرکز بر تجربه کاربری، طراحی واکنش‌گرا و پشتیبانی از زبان فارسی توسعه یافته و تلاش می‌کند دسترسی به اطلاعات منو را در دستگاه‌های مختلف آسان کند.\n\n اهداف پروژه\n\n- ایجاد تجربه‌ای مدرن برای مشاهده منوی کافه‌رستوران\n- ارائه رابط کاربری فارسی و راست‌چین\n- سازگاری با دستگاه‌های موبایل، تبلت و دسکتاپ\n- ایجاد ساختاری ساده و قابل نگهداری برای مدیریت اطلاعات منو\n\n فناوری‌های استفاده‌شده\n\n### Frontend\n- React\n- Vite\n\n### Backend\n- FastAPI\n- Python\n\n     Data Storage\n- JSON File-Based Storage\n\n معماری کلی\n\nپروژه از دو بخش اصلی تشکیل شده است:\n\nFrontend: مسئول نمایش منوی دیجیتال، رابط کاربری و تعاملات سمت کاربر.\n\nBackend: پیاده‌سازی‌شده با FastAPI برای فراهم‌کردن ساختار سمت سرور و ارتباط با داده‌های پروژه.\n\nاطلاعات پروژه با استفاده از فایل‌های JSON ذخیره‌سازی می‌شوند.\n\n طراحی رابط کاربری\n\nدر طراحی رابط کاربری از زبان بصری متناسب با هویت کافه‌رستوران دنج استفاده شده است.\n\nویژگی‌های بصری:\n- طراحی راست‌چین و فارسی\n- استفاده از فونت Vazirmatn\n- استفاده از فونت Cormorant Garamond\n- پالت رنگی سبز تیره، سبز ملایم و کرم\n- طراحی واکنش‌گرا برای اندازه‌های مختلف صفحه\n\nکیفیت و تست\n\nدر فرایند توسعه پروژه، تست‌های خودکار برای بررسی عملکرد بخش‌های مختلف اجرا شده‌اند.\n\nنتیجه گزارش‌شده:\n- ۵۲ تست موفق\n- ۱ هشدار تست\n\nجمع‌بندی\n\nDenj Digital Menu نمونه‌ای از پیاده‌سازی یک وب‌اپلیکیشن کاربردی با معماری Frontend و Backend مجزا است که در آن React، Vite و FastAPI در کنار ذخیره‌سازی فایل‌محور JSON به کار گرفته شده‌اند.\n\nاین پروژه تجربه‌ای عملی در زمینه طراحی رابط کاربری، توسعه API، ساختاردهی نرم‌افزار و پیاده‌سازی یک محصول وب واقعی فراهم کرده است.",
+          "status": "PUBLISHED"
+        }
+      ],
+      "technologies": [
+        {
+          "technologySlug": "docker",
+          "displayOrder": 0
+        },
+        {
+          "technologySlug": "fastapi",
+          "displayOrder": 1
+        },
+        {
+          "technologySlug": "react",
+          "displayOrder": 2
+        },
+        {
+          "technologySlug": "vite",
+          "displayOrder": 3
+        }
+      ],
+      "images": []
+    }
+  ],
+  "skillCategories": [
+    {
+      "slug": "programming-languages",
+      "displayOrder": 0,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "name": "زبان‌های برنامه‌نویسی",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "name": "Programming Languages",
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Python",
+          "technologySlug": "django",
+          "proficiency": 100,
+          "icon": "🐍",
+          "isFeatured": false,
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "frontend",
+      "displayOrder": 1,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "name": "فرانت‌اند",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "name": "Frontend",
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Next.js",
+          "technologySlug": null,
+          "proficiency": 90,
+          "icon": "▲",
+          "isFeatured": false,
+          "displayOrder": 0
+        },
+        {
+          "name": "React",
+          "technologySlug": null,
+          "proficiency": 90,
+          "icon": "⚛️",
+          "isFeatured": false,
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "backend",
+      "displayOrder": 2,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "name": "بک‌اند",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "name": "Backend",
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Django",
+          "technologySlug": null,
+          "proficiency": 70,
+          "icon": "🎸",
+          "isFeatured": false,
+          "displayOrder": 4
+        }
+      ]
+    },
+    {
+      "slug": "databases",
+      "displayOrder": 3,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "name": "پایگاه داده",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "name": "Databases",
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ],
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "technologySlug": null,
+          "proficiency": 80,
+          "icon": "🐘",
+          "isFeatured": false,
+          "displayOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "devops-infrastructure",
+      "displayOrder": 4,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "name": "دواپس و زیرساخت",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "name": "DevOps & Infrastructure",
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Docker",
+          "technologySlug": null,
+          "proficiency": 80,
+          "icon": "🐳",
+          "isFeatured": false,
+          "displayOrder": 5
+        },
+        {
+          "name": "Linux",
+          "technologySlug": null,
+          "proficiency": 90,
+          "icon": "🐧",
+          "isFeatured": false,
+          "displayOrder": 8
+        }
+      ]
+    },
+    {
+      "slug": "networking",
+      "displayOrder": 5,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "name": "شبکه",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "name": "Networking",
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Computer Networking",
+          "technologySlug": null,
+          "proficiency": 80,
+          "icon": "🌐",
+          "isFeatured": false,
+          "displayOrder": 7
+        }
+      ]
+    },
+    {
+      "slug": "development-tools",
+      "displayOrder": 6,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "name": "ابزارهای توسعه",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "name": "Development Tools",
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Git",
+          "technologySlug": null,
+          "proficiency": 100,
+          "icon": "🔀",
+          "isFeatured": false,
+          "displayOrder": 5
+        },
+        {
+          "name": "GitHub",
+          "technologySlug": null,
+          "proficiency": 80,
+          "icon": "🐙",
+          "isFeatured": false,
+          "displayOrder": 6
+        }
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "company": "اکادمی خوانندگی برادران خدایی",
+      "companyUrl": "https://alikhodaei.com",
+      "logoFileUrl": null,
+      "logoUrl": null,
+      "employmentType": "پاره وقت",
+      "startDate": "1403-01-07T00:00:00.000Z",
+      "endDate": null,
+      "isCurrent": true,
+      "displayOrder": 0,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "position": "کارشناس فروش",
+          "location": null,
+          "description": "فعالیت در حوزه فروش و ارتباط با مشتریان، با تمرکز بر شناسایی نیازهای مشتری، معرفی محصولات و ارائه راهنمایی برای انتخاب مناسب. پیگیری درخواست‌ها، پاسخ‌گویی به سؤالات مشتریان و تلاش برای ایجاد تجربه خرید مطلوب از جمله مسئولیت‌های این موقعیت شغلی بوده است.",
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "position": "Sales Specialist",
+          "location": null,
+          "description": "Working in sales and customer relations, with a focus on identifying customer needs, presenting products, and providing guidance to support purchasing decisions. Responsibilities include following up on customer inquiries, answering questions, and contributing to a positive customer experience.",
+          "status": "PUBLISHED"
+        }
+      ]
+    },
+    {
+      "company": "Independent Software Developer",
+      "companyUrl": null,
+      "logoFileUrl": null,
+      "logoUrl": null,
+      "employmentType": "پاره وقت",
+      "startDate": "1404-01-01T00:00:00.000Z",
+      "endDate": null,
+      "isCurrent": true,
+      "displayOrder": 1,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "position": "Freelance / Independent",
+          "location": null,
+          "description": "فعالیت مستقل در زمینه طراحی و توسعه راهکارهای نرم‌افزاری کاربردی، با تمرکز بر توسعه بک‌اند، اپلیکیشن‌های تحت وب و معماری نرم‌افزار.",
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "position": "Freelance / Independent",
+          "location": null,
+          "description": "Independent software development focused on designing and building practical software solutions, with an emphasis on backend development, web applications, and software architecture.",
+          "status": "PUBLISHED"
+        }
+      ]
+    },
+    {
+      "company": "بوتیک هتل هفت پیکر",
+      "companyUrl": "https://haftpaykar.com",
+      "logoFileUrl": null,
+      "logoUrl": null,
+      "employmentType": "پاره وقت",
+      "startDate": "1402-01-01T00:00:00.000Z",
+      "endDate": "1403-01-05T00:00:00.000Z",
+      "isCurrent": false,
+      "displayOrder": 1,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "position": "سفارش گیر",
+          "location": null,
+          "description": "فعالیت در بخش پذیرایی و خدمات مشتری بوتیک هتل هفت پیکر، با مسئولیت هماهنگی و نظارت بر روند ثبت، آماده‌سازی و تحویل سفارش‌ها. تمرکز بر ارائه خدمات منظم و باکیفیت، مدیریت اولویت سفارش‌ها، هماهنگی با اعضای تیم و رسیدگی به درخواست‌ها و نیازهای مشتریان",
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "position": "Order",
+          "location": null,
+          "description": "Worked in the hospitality and customer service department at Haft Paykar Boutique Hotel, responsible for coordinating and overseeing the order process, from receiving requests to ensuring timely delivery. Focused on maintaining service quality, managing order priorities, coordinating with team members, and responding effectively to customer needs.",
+          "status": "PUBLISHED"
+        }
+      ]
+    },
+    {
+      "company": "مجموعه دیدار سیسنگان",
+      "companyUrl": "https://didar.menusaz.com",
+      "logoFileUrl": null,
+      "logoUrl": null,
+      "employmentType": "تمام وقت",
+      "startDate": "1401-01-01T00:00:00.000Z",
+      "endDate": "1402-03-01T00:00:00.000Z",
+      "isCurrent": false,
+      "displayOrder": 3,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "position": "کاپبتان اوردر",
+          "location": null,
+          "description": "مسئولیت هماهنگی فرایند سفارش‌گیری و ارائه خدمات به مشتریان، پیگیری سفارش‌ها و همکاری با اعضای تیم برای اطمینان از ارائه خدمات دقیق و به‌موقع. این تجربه نیازمند مدیریت هم‌زمان چند درخواست، اولویت‌بندی وظایف، ارتباط مؤثر با مشتریان و حفظ کیفیت خدمات در محیط کاری پویا بود.",
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "position": "Captain Order",
+          "location": null,
+          "description": "Responsible for coordinating order-taking and customer service operations, following up on orders, and working closely with team members to ensure accurate and timely service. The role required handling multiple requests, prioritizing tasks, communicating effectively with customers, and maintaining service quality in a fast-paced environment.",
+          "status": "PUBLISHED"
+        }
+      ]
+    }
+  ],
+  "educations": [
+    {
+      "institution": "دانشگاه گلستان",
+      "logoFileUrl": null,
+      "logoUrl": null,
+      "startDate": "1402-01-07T00:00:00.000Z",
+      "endDate": null,
+      "isCurrent": true,
+      "displayOrder": 0,
+      "translations": [
+        {
+          "languageCode": "fa",
+          "degree": "کارشناسی",
+          "fieldOfStudy": "مهندسی کامپیوتر",
+          "grade": "17",
+          "description": null,
+          "status": "PUBLISHED"
+        },
+        {
+          "languageCode": "en",
+          "degree": "University of Golestan",
+          "fieldOfStudy": "Computer Engineering",
+          "grade": null,
+          "description": null,
+          "status": "PUBLISHED"
+        }
+      ]
+    }
+  ]
+}

@@ -3,9 +3,13 @@ import { cn } from "@/lib/utils";
 const badgeVariants = {
   default: "border-border bg-surface text-foreground",
   primary: "border-primary/30 bg-primary-muted text-primary",
-  secondary: "border-secondary/30 bg-secondary-muted text-secondary",
-  accent: "border-accent/30 bg-accent-muted text-accent",
-  muted: "border-border bg-surface-elevated text-muted",
+  secondary: "border-secondary/30 bg-secondary-muted text-secondary-foreground",
+  accent: "border-accent/40 bg-accent-muted text-foreground",
+  muted: "border-border bg-surface-elevated text-text-secondary",
+  glow: "border-primary/35 bg-primary-muted text-primary glow-subtle-violet",
+  cyan: "border-accent/45 bg-accent-muted text-foreground glow-subtle-cyan",
+  success: "border-success/30 bg-success-muted text-success",
+  tech: "border-border/80 bg-surface-elevated/90 text-foreground/90 font-mono text-[11px] px-2 py-0.5 shadow-xs",
 };
 
 /**

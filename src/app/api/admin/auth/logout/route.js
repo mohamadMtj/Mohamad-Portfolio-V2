@@ -1,28 +1,20 @@
-import { NextResponse } from 'next/server';
-import { authService } from '@/modules/auth/auth.service';
+import { NextResponse } from 'next/server.js';
+import { authService } from '../../../../../modules/auth/auth.service.js';
+import {
+  extractSessionToken,
+  isSameOriginRequest,
+} from '../../../../../modules/projects/admin.projects.guard.js';
 
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
-function getCanonicalAppOrigin() {
-  const appUrl = process.env.APP_URL || 'http://localhost:3000';
-  try {
-    return new URL(appUrl).origin;
-  } catch {
-    return 'http://localhost:3000';
-  }
-}
-
 export async function POST(request) {
   // ── 1. Origin Header Validation ──────────────────────────────────────────
-  const origin = request.headers.get('origin');
-  const expectedOrigin = getCanonicalAppOrigin();
-
-  if (!origin || origin !== expectedOrigin) {
+  if (!isSameOriginRequest(request)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
   // ── 2. Invalidate Session in Database ────────────────────────────────────
-  const rawToken = request.cookies.get('session_id')?.value;
+  const rawToken = extractSessionToken(request);
   if (rawToken) {
     await authService.logout(rawToken);
   }

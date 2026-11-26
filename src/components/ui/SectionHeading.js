@@ -37,12 +37,13 @@ export function SectionHeading({
       {...props}
     >
       {eyebrow && (
-        <span className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary sm:text-sm">
-          {eyebrow}
+        <span className="mb-2.5 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-primary ltr:font-mono rtl:font-fa rtl:tracking-normal sm:text-xs">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+          <span>{eyebrow}</span>
         </span>
       )}
       {headingText && (
-        <HeadingTag className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+        <HeadingTag className="font-editorial text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
           {headingText}
         </HeadingTag>
       )}

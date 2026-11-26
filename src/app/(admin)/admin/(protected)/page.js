@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { DashboardOverview } from "@/components/admin/DashboardOverview";
+import { AdminPageHeader } from "@/components/admin/ui/AdminPageHeader";
 
 export const metadata = {
   title: "پیشخوان مدیریت | Mohamad_MTJ",
@@ -54,12 +55,10 @@ export default async function ProtectedAdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-border pb-5">
-        <h1 className="text-xl font-bold text-foreground">پیشخوان مدیریت</h1>
-        <p className="mt-1 text-xs text-muted">
-          خلاصه وضعیت پایگاه‌داده و پیام‌های دریافتی سامانه
-        </p>
-      </div>
+      <AdminPageHeader
+        title="پیشخوان مدیریت"
+        description="خلاصه وضعیت پایگاه‌داده و پیام‌های دریافتی سامانه"
+      />
 
       <DashboardOverview stats={stats} recentMessages={recentMessages} />
     </div>

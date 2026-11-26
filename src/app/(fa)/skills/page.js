@@ -6,16 +6,16 @@ import { SetAlternateHref } from "@/components/common/SetAlternateHref";
 import { getSkillsCatalog } from "@/modules/skills/skills.service";
 
 export const metadata = {
-  title: "مهارت‌ها و فناوری‌ها | محمد متقی",
+  title: "مهارت‌ها و فناوری‌ها | محمد متاجی",
   description:
-    "کاتالوگ مهارت‌های فنی، فناوری‌ها و ابزارهای مورد استفاده در مهندسی نرم‌افزار توسط محمد متقی.",
+    "کاتالوگ مهارت‌های فنی، فناوری‌ها و ابزارهای مورد استفاده در مهندسی نرم‌افزار توسط محمد متاجی.",
   alternates: {
     canonical: "/skills",
   },
   openGraph: {
-    title: "مهارت‌ها و فناوری‌ها | محمد متقی",
+    title: "مهارت‌ها و فناوری‌ها | محمد متاجی",
     description:
-      "کاتالوگ مهارت‌های فنی، فناوری‌ها و ابزارهای مورد استفاده در مهندسی نرم‌افزار توسط محمد متقی.",
+      "کاتالوگ مهارت‌های فنی، فناوری‌ها و ابزارهای مورد استفاده در مهندسی نرم‌افزار توسط محمد متاجی.",
     type: "website",
     url: "/skills",
   },

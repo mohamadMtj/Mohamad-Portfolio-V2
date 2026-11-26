@@ -8,16 +8,16 @@ import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
 import { EducationTimeline } from "@/components/education/EducationTimeline";
 
 export const metadata = {
-  title: "سوابق شغلی و تحصیلی | محمد متقی",
+  title: "سوابق شغلی و تحصیلی | محمد متاجی",
   description:
-    "مروری بر سوابق کاری در حوزه مهندسی نرم‌افزار، مسئولیت‌های فنی و سوابق تحصیلی محمد متقی.",
+    "مروری بر سوابق کاری در حوزه مهندسی نرم‌افزار، مسئولیت‌های فنی و سوابق تحصیلی محمد متاجی.",
   alternates: {
     canonical: "/experience",
   },
   openGraph: {
-    title: "سوابق شغلی و تحصیلی | محمد متقی",
+    title: "سوابق شغلی و تحصیلی | محمد متاجی",
     description:
-      "مروری بر سوابق کاری در حوزه مهندسی نرم‌افزار، مسئولیت‌های فنی و سوابق تحصیلی محمد متقی.",
+      "مروری بر سوابق کاری در حوزه مهندسی نرم‌افزار، مسئولیت‌های فنی و سوابق تحصیلی محمد متاجی.",
     type: "website",
     url: "/experience",
   },
@@ -34,36 +34,23 @@ export default async function PersianExperiencePage() {
   ]);
 
   return (
-    <main className="py-16 sm:py-24">
+    <main className="py-14 sm:py-20 lg:py-24 overflow-x-clip">
       <SetAlternateHref href="/en/experience" />
-      <Container className="flex flex-col gap-16 sm:gap-24">
-        {/* Page Main Header (h1) */}
-        <SectionHeading
-          as="h1"
-          eyebrow={pageDict?.eyebrow}
-          title={pageDict?.title}
-          description={pageDict?.description}
-          align="start"
-        />
-
-        {/* Section 1: Professional Experience (h2) */}
+      <Container className="flex flex-col gap-16 sm:gap-20">
+        {/* Section 1: Work Experience (Main Page Heading h1) */}
         <section
           aria-labelledby="experience-heading"
-          className="flex flex-col gap-8"
+          className="flex flex-col gap-8 sm:gap-10"
         >
-          <div className="flex flex-col gap-1.5 border-b border-border/60 pb-4">
-            <h2
-              id="experience-heading"
-              className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
-            >
-              {pageDict?.experienceTitle}
-            </h2>
-            {pageDict?.experienceDescription && (
-              <p className="max-w-2xl text-sm leading-relaxed text-muted">
-                {pageDict.experienceDescription}
-              </p>
-            )}
-          </div>
+          <SectionHeading
+            as="h1"
+            id="experience-heading"
+            eyebrow={pageDict?.eyebrow}
+            title={pageDict?.experienceTitle || "سوابق شغلی"}
+            description={pageDict?.experienceDescription}
+            align="start"
+          />
+
           <ExperienceTimeline
             experiences={experiences}
             dict={pageDict}
@@ -74,17 +61,17 @@ export default async function PersianExperiencePage() {
         {/* Section 2: Education (h2) */}
         <section
           aria-labelledby="education-heading"
-          className="flex flex-col gap-8"
+          className="flex flex-col gap-8 border-t border-border/70 pt-14 sm:pt-16"
         >
-          <div className="flex flex-col gap-1.5 border-b border-border/60 pb-4">
+          <div className="flex flex-col gap-1.5">
             <h2
               id="education-heading"
-              className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+              className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
             >
               {pageDict?.educationTitle}
             </h2>
             {pageDict?.educationDescription && (
-              <p className="max-w-2xl text-sm leading-relaxed text-muted">
+              <p className="max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
                 {pageDict.educationDescription}
               </p>
             )}

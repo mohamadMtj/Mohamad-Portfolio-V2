@@ -3,6 +3,9 @@ import {
   findProjectBySlug,
   hasPublishedTranslationInLocale,
   getPublishedProjectSlugsAndTitles,
+  findPublishedProjects,
+  findFeaturedProjects,
+  projectsRepository,
 } from "./projects.repository.js";
 
 /**
@@ -264,3 +267,126 @@ export async function getProjectDetail(slug, locale) {
     alternateLocaleUrl,
   };
 }
+
+/**
+ * Normalizes a repository project record into a clean public project card/listing DTO.
+ * Strips internal database IDs, audit metadata, and private timestamps.
+ * Enforces Media Source Precedence and sanitizes public URLs.
+ *
+ * @param {Object} project - Raw project record from repository query
+ * @returns {Object|null} - Normalized public DTO or null if translation is missing/invalid
+ */
+export function normalizePublicProject(project) {
+  if (!project || typeof project !== "object") return null;
+
+  const translation = project.translations?.[0];
+  if (!translation || !translation.title || translation.status !== "PUBLISHED") {
+    return null;
+  }
+
+  // Resolve Cover Image via Media Source Precedence
+  const resolvedCoverUrl = resolveMediaUrl(
+    project.featuredImageAsset,
+    project.featuredImageUrl
+  );
+  const coverImage = resolvedCoverUrl
+    ? {
+        url: resolvedCoverUrl,
+        altText: project.featuredImageAsset?.altText || translation.title || null,
+      }
+    : null;
+
+  // Resolve Category Translation
+  const categoryTranslation = project.category?.translations?.[0];
+  const category =
+    categoryTranslation && project.category?.slug
+      ? {
+          name: categoryTranslation.name,
+          slug: project.category.slug,
+        }
+      : null;
+
+  // Resolve Technologies
+  const technologies = (project.technologies || [])
+    .map((pt) => pt.technology)
+    .filter(Boolean)
+    .map((tech) => ({
+      name: tech.name,
+      slug: tech.slug,
+      icon: tech.icon || null,
+    }));
+
+  // Resolve & Sanitize External Links
+  const demoUrl = validatePublicMediaUrl(project.demoUrl);
+  const githubUrl = validatePublicMediaUrl(project.githubUrl);
+
+  return {
+    slug: project.slug,
+    title: translation.title,
+    shortDescription: translation.shortDescription || "",
+    coverImage,
+    category,
+    technologies,
+    demoUrl,
+    githubUrl,
+    isFeatured: Boolean(project.isFeatured),
+    displayOrder:
+      typeof project.displayOrder === "number" ? project.displayOrder : 0,
+  };
+}
+
+/**
+ * Retrieves all published projects for the requested locale as normalized public DTOs.
+ * Returns an empty array for invalid or disabled locales.
+ *
+ * @param {"fa"|"en"} locale - Active language code
+ * @param {Object} [repo=projectsRepository] - Repository implementation dependency
+ * @returns {Promise<Array<Object>>}
+ */
+export async function getPublishedProjects(locale, repo = projectsRepository) {
+  if (!locale || (locale !== "fa" && locale !== "en")) {
+    return [];
+  }
+
+  const rawProjects = await repo.findPublishedProjects(locale);
+  if (!Array.isArray(rawProjects) || rawProjects.length === 0) {
+    return [];
+  }
+
+  return rawProjects
+    .map(normalizePublicProject)
+    .filter(Boolean);
+}
+
+/**
+ * Retrieves featured published projects for the homepage as normalized public DTOs.
+ * Returns an empty array for invalid or disabled locales.
+ *
+ * @param {"fa"|"en"} locale - Active language code
+ * @param {number} [limit=3] - Maximum number of projects to return (1-50)
+ * @param {Object} [repo=projectsRepository] - Repository implementation dependency
+ * @returns {Promise<Array<Object>>}
+ */
+export async function getFeaturedProjects(locale, limit = 3, repo = projectsRepository) {
+  if (!locale || (locale !== "fa" && locale !== "en")) {
+    return [];
+  }
+
+  const rawProjects = await repo.findFeaturedProjects(locale, limit);
+  if (!Array.isArray(rawProjects) || rawProjects.length === 0) {
+    return [];
+  }
+
+  return rawProjects
+    .map(normalizePublicProject)
+    .filter(Boolean);
+}
+
+export const projectsService = {
+  validatePublicMediaUrl,
+  resolveMediaUrl,
+  getProjectDetail,
+  normalizePublicProject,
+  getPublishedProjects,
+  getFeaturedProjects,
+};

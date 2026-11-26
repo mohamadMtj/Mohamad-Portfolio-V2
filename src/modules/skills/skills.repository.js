@@ -92,3 +92,21 @@ export async function findPublishedSkillCategoriesWithSkills(locale) {
     ],
   });
 }
+
+/**
+ * Queries all configured public Technology records ordered alphabetically by name.
+ * Excludes internal database IDs.
+ *
+ * @returns {Promise<Array<{name: string, slug: string, icon: string|null, category: string|null}>>}
+ */
+export async function findPublicTechnologies() {
+  return prisma.technology.findMany({
+    orderBy: [{ name: "asc" }, { id: "asc" }],
+    select: {
+      name: true,
+      slug: true,
+      icon: true,
+      category: true,
+    },
+  });
+}

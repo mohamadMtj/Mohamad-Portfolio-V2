@@ -15,22 +15,38 @@
 
 # next.js
 /.next/
-/out/
+/out
 
 # production
 /build
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.secret
 
-# debug
+# debug & logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
+# temporary & local databases
+/tmp/
+/scratch/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# env files (keep sanitized .env.example only)
 .env*
 !.env.example
 
@@ -40,3 +56,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# unused local image drafts (keep referenced portfolio assets only)
+/public/images/profile-original.jpg
+/public/images/Futuristic Neon Orbital M Logo.png
+/public/images/profile.png
+/public/images/photo_2026-11-26_00-44-54.jpg
+
+# runtime uploaded media (ignore test/runtime uploads, preserve confirmed Denj cover asset)
+/public/uploads/*
+!/public/uploads/projects/
+/public/uploads/projects/*
+!/public/uploads/projects/1795728837660-6898e249f6b9b498.jpg

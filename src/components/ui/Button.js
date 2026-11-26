@@ -1,10 +1,13 @@
 import { cn } from "@/lib/utils";
 
 const buttonVariants = {
-  primary: "bg-primary text-foreground shadow-sm hover:bg-primary-hover active:opacity-90",
-  secondary: "bg-secondary text-foreground shadow-sm hover:bg-secondary-hover active:opacity-90",
-  outline: "border border-border bg-transparent text-foreground hover:bg-surface-hover active:bg-surface-elevated",
-  ghost: "bg-transparent text-muted hover:bg-surface-hover hover:text-foreground active:bg-surface-elevated",
+  primary: "bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover active:scale-[0.98] transition-all",
+  glow: "bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover active:scale-[0.98] glow-subtle-violet border border-primary/40 transition-all",
+  secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary-hover active:scale-[0.98] transition-all",
+  cyan: "bg-accent text-accent-foreground font-semibold shadow-sm hover:brightness-105 active:scale-[0.98] glow-subtle-cyan transition-all",
+  outline: "border border-border-strong bg-surface-glass/60 text-foreground hover:bg-surface-elevated hover:border-primary/40 active:scale-[0.98] transition-all backdrop-blur-sm",
+  ghost: "bg-transparent text-text-secondary hover:bg-surface-hover hover:text-foreground active:bg-surface-elevated active:scale-[0.98] transition-all",
+  danger: "bg-danger-muted text-danger border border-danger/30 hover:bg-danger/20 active:scale-[0.98] transition-all",
 };
 
 const buttonSizes = {

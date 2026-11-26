@@ -1,10 +1,7 @@
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-
 /**
- * Reusable Education Timeline Component (Server Component).
- * Renders a responsive academic timeline with institution logos, degree details,
- * date periods, and academic honors, or a polished empty state.
+ * Minimal Split Education Cards (Server Component).
+ * Reuses the split-card visual language in a slightly more compact proportion
+ * for academic degrees and university records.
  *
  * @param {Object} props
  * @param {Array<Object>} [props.educations=[]] - Normalized Education DTO array
@@ -18,12 +15,20 @@ export function EducationTimeline({
 }) {
   const isFa = locale === "fa";
 
-  if (!educations || educations.length === 0) {
+  const sortedEducations = Array.isArray(educations)
+    ? [...educations].sort((a, b) => {
+        const aStart = a?.startDate ? Date.parse(a.startDate) : 0;
+        const bStart = b?.startDate ? Date.parse(b.startDate) : 0;
+        return bStart - aStart;
+      })
+    : [];
+
+  if (sortedEducations.length === 0) {
     return (
-      <Card className="flex flex-col items-center justify-center p-10 text-center sm:p-14">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-surface-elevated text-secondary shadow-sm">
+      <div className="flex flex-col items-center justify-center rounded-3xl border border-border bg-surface p-10 text-center sm:p-12">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-surface-elevated text-text-secondary">
           <svg
-            className="h-7 w-7"
+            className="h-6 w-6"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -44,86 +49,82 @@ export function EducationTimeline({
               ? "سوابق تحصیلی در حال آماده‌سازی و انتشار"
               : "Education Records in Preparation")}
         </h3>
-        <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
+        <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-text-secondary sm:text-base">
           {dict?.educationEmptyDescription ||
             (isFa
               ? "اطلاعات سوابق تحصیلی به زودی پس از به‌روزرسانی در پایگاه‌داده منتشر خواهد شد."
               : "Academic background and educational milestones will be published shortly.")}
         </p>
-      </Card>
+      </div>
     );
   }
 
   return (
-    <ol className="relative flex flex-col gap-6 sm:gap-8 border-s border-border ps-6 sm:ps-8 ms-3 sm:ms-4">
-      {educations.map((edu, index) => {
+    <div className="flex flex-col gap-5">
+      {sortedEducations.map((edu, index) => {
         const itemKey = `${edu.institution}-${edu.degree}-${edu.startDate || index}`;
         return (
-          <li key={itemKey} className="relative flex flex-col gap-3">
-            {/* Timeline icon / logo anchor */}
-            <span
-              className="absolute -start-[41px] sm:-start-[49px] top-1 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-border bg-surface-elevated text-foreground shadow-sm overflow-hidden"
-              aria-hidden="true"
-            >
-              {edu.logoUrl ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={edu.logoUrl}
-                  alt={edu.institution}
-                  className="h-5 w-5 sm:h-6 sm:w-6 object-contain"
-                />
-              ) : (
-                <span className="text-xs sm:text-sm font-bold text-primary">
-                  {edu.institution ? edu.institution.charAt(0).toUpperCase() : "•"}
-                </span>
-              )}
-            </span>
+          <article
+            key={itemKey}
+            className="overflow-hidden rounded-2xl sm:rounded-3xl border border-border/85 bg-surface shadow-sm"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-[45fr_55fr]">
+              {/* Left Panel (45%): Compact Gradient Academic Identity */}
+              <div className="flex flex-col justify-between gap-3 bg-gradient-to-br from-primary/10 via-surface to-accent/14 p-5 sm:p-6 border-b md:border-b-0 md:border-e border-border/70">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {edu.datePeriod && (
+                    <time
+                      dateTime={edu.startDate || undefined}
+                      className="text-xs font-semibold tracking-wide text-text-secondary ltr:font-mono rtl:font-fa rtl:tracking-normal"
+                    >
+                      {edu.datePeriod}
+                    </time>
+                  )}
 
-            {/* Education Card */}
-            <Card hover className="flex flex-col gap-3.5 p-5 sm:p-6">
-              {/* Header: Degree, Field & Institution */}
-              <div>
-                <h3 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
-                  {edu.degree} — {edu.fieldOfStudy}
-                </h3>
-                <div className="mt-0.5 text-sm font-medium text-foreground/80">
-                  {edu.institution}
+                  {edu.isCurrent && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-foreground">
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                      <span>{dict?.currentStudentBadge || (isFa ? "در حال تحصیل" : "Enrolled")}</span>
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-base font-bold tracking-tight text-foreground sm:text-lg leading-snug">
+                    {edu.degree} — {edu.fieldOfStudy}
+                  </h3>
+                  <p className="text-sm font-medium text-text-secondary">
+                    {edu.institution}
+                  </p>
                 </div>
               </div>
 
-              {/* Meta Badges */}
-              <div className="flex flex-wrap items-center gap-2">
-                {edu.datePeriod && (
-                  <Badge variant="outline" className="text-xs font-normal">
-                    <time dateTime={edu.startDate || undefined}>
-                      {edu.datePeriod}
-                    </time>
-                  </Badge>
-                )}
-
-                {edu.isCurrent && (
-                  <Badge variant="secondary" className="text-xs">
-                    {dict?.currentStudentBadge || (isFa ? "در حال تحصیل" : "Enrolled")}
-                  </Badge>
+              {/* Right Panel (55%): Compact Accent-Outlined Academic Details */}
+              <div className="flex flex-col justify-center gap-3 bg-surface-elevated/45 p-5 sm:p-6 border border-accent/25 md:border-s-0">
+                {edu.description ? (
+                  <p className="text-sm leading-relaxed text-text-secondary whitespace-pre-line">
+                    {edu.description}
+                  </p>
+                ) : (
+                  <p className="text-sm text-text-secondary">
+                    {edu.degree} — {edu.fieldOfStudy} ({edu.institution})
+                  </p>
                 )}
 
                 {edu.grade && (
-                  <Badge variant="primary" className="text-xs">
-                    {dict?.gradeLabel ? `${dict.gradeLabel}: ${edu.grade}` : edu.grade}
-                  </Badge>
+                  <div className="pt-1">
+                    <span className="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground">
+                      {dict?.gradeLabel ? `${dict.gradeLabel}: ${edu.grade}` : edu.grade}
+                    </span>
+                  </div>
                 )}
               </div>
-
-              {/* Description */}
-              {edu.description && (
-                <p className="mt-1 text-sm leading-relaxed text-muted whitespace-pre-line">
-                  {edu.description}
-                </p>
-              )}
-            </Card>
-          </li>
+            </div>
+          </article>
         );
       })}
-    </ol>
+    </div>
   );
 }
+
+export default EducationTimeline;
