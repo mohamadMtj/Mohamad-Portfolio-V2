@@ -6,16 +6,16 @@ import { SetAlternateHref } from "@/components/common/SetAlternateHref";
 import { getSkillsCatalog } from "@/modules/skills/skills.service";
 
 export const metadata = {
-  title: "Skills & Technologies | Mohamad Motaghi",
+  title: "Skills & Technologies | Mohamad Mataji",
   description:
-    "A comprehensive catalog of technical skills, frameworks, and engineering tools by Mohamad Motaghi.",
+    "A comprehensive catalog of technical skills, frameworks, and engineering tools by Mohamad Mataji.",
   alternates: {
     canonical: "/en/skills",
   },
   openGraph: {
-    title: "Skills & Technologies | Mohamad Motaghi",
+    title: "Skills & Technologies | Mohamad Mataji",
     description:
-      "A comprehensive catalog of technical skills, frameworks, and engineering tools by Mohamad Motaghi.",
+      "A comprehensive catalog of technical skills, frameworks, and engineering tools by Mohamad Mataji.",
     type: "website",
     url: "/en/skills",
   },

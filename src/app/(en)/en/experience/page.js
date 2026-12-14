@@ -8,16 +8,16 @@ import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
 import { EducationTimeline } from "@/components/education/EducationTimeline";
 
 export const metadata = {
-  title: "Professional Experience & Education | Mohamad Motaghi",
+  title: "Professional Experience & Education | Mohamad Mataji",
   description:
-    "An overview of software engineering roles, technical responsibilities, and academic background of Mohamad Motaghi.",
+    "An overview of software engineering roles, technical responsibilities, and academic background of Mohamad Mataji.",
   alternates: {
     canonical: "/en/experience",
   },
   openGraph: {
-    title: "Professional Experience & Education | Mohamad Motaghi",
+    title: "Professional Experience & Education | Mohamad Mataji",
     description:
-      "An overview of software engineering roles, technical responsibilities, and academic background of Mohamad Motaghi.",
+      "An overview of software engineering roles, technical responsibilities, and academic background of Mohamad Mataji.",
     type: "website",
     url: "/en/experience",
   },

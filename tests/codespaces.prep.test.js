@@ -820,20 +820,33 @@ test("Codespaces Prep - Trusted proxy origin checks protect local and Codespaces
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 5. Optional Gemini AI Without Key Tests
+// 5. Optional AI Provider Without Key Tests (DeepSeek default & Gemini switch)
 // ─────────────────────────────────────────────────────────────────────────────
-test("Codespaces Prep - POST /api/ai/chat fails gracefully with 503 when GEMINI_API_KEY is absent and honors GEMINI_MODEL", async () => {
+test("Codespaces Prep - POST /api/ai/chat fails gracefully with 503 when AI keys are absent and honors GEMINI_MODEL when Gemini is selected", async () => {
   __resetAiRateLimitsForTests();
+  const prevProvider = process.env.AI_PROVIDER;
+  const prevDeepSeekKey = process.env.DEEPSEEK_API_KEY;
   const prevKey = process.env.GEMINI_API_KEY;
   const prevEnabled = process.env.AI_ASSISTANT_ENABLED;
   const prevModel = process.env.GEMINI_MODEL;
 
   try {
-    delete process.env.GEMINI_API_KEY;
+    // 1. Default provider (DeepSeek) without DEEPSEEK_API_KEY fails gracefully with 503
+    delete process.env.AI_PROVIDER;
+    delete process.env.DEEPSEEK_API_KEY;
     process.env.AI_ASSISTANT_ENABLED = "true";
+
+    const dsCfg = getAiConfig();
+    assert.equal(dsCfg.provider, "deepseek");
+    assert.equal(dsCfg.hasApiKey, false);
+
+    // 2. Switching AI_PROVIDER=gemini without GEMINI_API_KEY honors GEMINI_MODEL and still fails 503
+    process.env.AI_PROVIDER = "gemini";
+    delete process.env.GEMINI_API_KEY;
     process.env.GEMINI_MODEL = "gemini-2.5-flash";
 
     const cfg = getAiConfig();
+    assert.equal(cfg.provider, "gemini");
     assert.equal(cfg.hasApiKey, false);
     assert.equal(cfg.model, "gemini-2.5-flash");
 
@@ -854,6 +867,12 @@ test("Codespaces Prep - POST /api/ai/chat fails gracefully with 503 when GEMINI_
     assert.equal(body.error, "MISSING_API_KEY");
     assert.ok(typeof body.message === "string" && body.message.length > 0);
   } finally {
+    if (prevProvider === undefined) delete process.env.AI_PROVIDER;
+    else process.env.AI_PROVIDER = prevProvider;
+
+    if (prevDeepSeekKey === undefined) delete process.env.DEEPSEEK_API_KEY;
+    else process.env.DEEPSEEK_API_KEY = prevDeepSeekKey;
+
     if (prevKey === undefined) delete process.env.GEMINI_API_KEY;
     else process.env.GEMINI_API_KEY = prevKey;
 

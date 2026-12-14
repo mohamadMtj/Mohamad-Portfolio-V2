@@ -11,6 +11,7 @@ import { profileRepository } from "@/modules/profile/profile.repository";
 import { getPublishedEducations } from "@/modules/education/education.service";
 import { getPublishedExperiences } from "@/modules/experience/experience.service";
 import { getSkillsCatalog } from "@/modules/skills/skills.service";
+import { getPublicHeroJobTitles } from "@/modules/hero/hero.service";
 
 export default async function PersianHomePage() {
   const dict = getDictionary("fa");
@@ -22,6 +23,7 @@ export default async function PersianHomePage() {
     experiences,
     publishedProjects,
     skillsCatalog,
+    heroJobTitles,
   ] = await Promise.all([
     getPublicSocialLinks(),
     profileRepository.findPublicProfileSummary("fa"),
@@ -29,6 +31,7 @@ export default async function PersianHomePage() {
     getPublishedExperiences("fa"),
     getPublishedProjects("fa"),
     getSkillsCatalog("fa"),
+    getPublicHeroJobTitles(),
   ]);
 
   const aboutStats = [
@@ -48,7 +51,13 @@ export default async function PersianHomePage() {
 
   return (
     <main>
-      <HeroSection dict={dict} locale="fa" socialLinks={socialLinks} />
+      <HeroSection
+        dict={dict}
+        locale="fa"
+        socialLinks={socialLinks}
+        profile={profile}
+        heroJobTitles={heroJobTitles}
+      />
       <AboutSection
         dict={dict}
         locale="fa"

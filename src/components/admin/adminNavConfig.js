@@ -61,4 +61,11 @@ export const ADMIN_NAV_ITEMS = [
     available: true,
     icon: "profile",
   },
+  {
+    id: "hero-titles",
+    label: "تیترهای شغلی Hero",
+    href: "/admin/hero-titles",
+    available: true,
+    icon: "heroTitles",
+  },
 ];

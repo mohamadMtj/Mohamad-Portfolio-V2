@@ -9,7 +9,10 @@ import {
   detectResponseLanguage,
   getLocalizedAiErrorMessage,
 } from "../../../../modules/ai/ai.service.js";
-import { GeminiClientError } from "../../../../modules/ai/ai.gemini.js";
+import {
+  GeminiClientError,
+  logGeminiDiagnosticError,
+} from "../../../../modules/ai/ai.gemini.js";
 
 export const runtime = "nodejs";
 
@@ -37,7 +40,7 @@ function isSameOriginRequest(request) {
 
 /**
  * Public AI Portfolio Assistant Streaming Endpoint (POST Only).
- * Session-only stateless requests powered by Google Gemini Free Tier.
+ * Session-only stateless requests powered by active server AI provider (DeepSeek default, Gemini supported).
  */
 export async function POST(request) {
   // 1. Same-Origin Guard
@@ -142,6 +145,19 @@ export async function POST(request) {
     const finalCode = timedOut ? "TIMEOUT" : mapped.code;
     const status = timedOut ? 504 : mapped.status;
 
+    if (timedOut || (!(err instanceof GeminiClientError) && !request.signal?.aborted)) {
+      logGeminiDiagnosticError(err, {
+        provider: config.provider,
+        phase: timedOut ? "route_prepare_timeout" : "route_prepare",
+        model: config.model,
+        errorCode: finalCode,
+        mappedCode: finalCode,
+        mappedStatus: status,
+        timedOut: Boolean(timedOut),
+        secretValues: config.apiKey ? [config.apiKey] : [],
+      });
+    }
+
     return NextResponse.json(
       {
         error: finalCode,
@@ -153,9 +169,10 @@ export async function POST(request) {
 
   // 7. Stream NDJSON Response
   const encoder = new TextEncoder();
+  let streamFinished = false;
+  let emittedText = false;
   const stream = new ReadableStream({
     async start(streamController) {
-      let emittedText = false;
       const sendEvent = (obj) => {
         streamController.enqueue(encoder.encode(`${JSON.stringify(obj)}\n`));
       };
@@ -174,6 +191,16 @@ export async function POST(request) {
         }
 
         if (!controller.signal.aborted && !emittedText) {
+          logGeminiDiagnosticError(new GeminiClientError("EMPTY_RESPONSE", 502), {
+            provider: config.provider,
+            phase: "route_empty_response",
+            model: config.model,
+            errorCode: "EMPTY_RESPONSE",
+            mappedCode: "EMPTY_RESPONSE",
+            mappedStatus: 502,
+            timedOut: false,
+            secretValues: config.apiKey ? [config.apiKey] : [],
+          });
           sendEvent({
             type: "error",
             code: "EMPTY_RESPONSE",
@@ -181,14 +208,51 @@ export async function POST(request) {
           });
         } else if (!controller.signal.aborted) {
           sendEvent({ type: "done" });
+        } else if (timedOut) {
+          logGeminiDiagnosticError(new GeminiClientError("TIMEOUT", 504), {
+            provider: config.provider,
+            phase: "route_stream_timeout",
+            model: config.model,
+            errorCode: "TIMEOUT",
+            mappedCode: "TIMEOUT",
+            mappedStatus: 504,
+            timedOut: true,
+            secretValues: config.apiKey ? [config.apiKey] : [],
+          });
+          sendEvent({
+            type: "error",
+            code: "TIMEOUT",
+            message: getLocalizedAiErrorMessage("TIMEOUT", prepared.language),
+          });
         }
+        streamFinished = true;
       } catch (err) {
+        streamFinished = true;
+        const code = timedOut
+          ? "TIMEOUT"
+          : err instanceof GeminiClientError
+            ? err.code
+            : "PROVIDER_OUTAGE";
+        const mappedStatus = timedOut
+          ? 504
+          : err instanceof GeminiClientError
+            ? err.status
+            : 503;
+
+        if (timedOut || !(err instanceof GeminiClientError) || err.code === "ABORTED") {
+          logGeminiDiagnosticError(err, {
+            provider: config.provider,
+            phase: timedOut ? "route_stream_timeout" : "route_stream",
+            model: config.model,
+            errorCode: code,
+            mappedCode: code,
+            mappedStatus,
+            timedOut: Boolean(timedOut),
+            secretValues: config.apiKey ? [config.apiKey] : [],
+          });
+        }
+
         if (!request.signal?.aborted) {
-          const code = timedOut
-            ? "TIMEOUT"
-            : err instanceof GeminiClientError
-              ? err.code
-              : "PROVIDER_OUTAGE";
           sendEvent({
             type: "error",
             code,
@@ -196,6 +260,7 @@ export async function POST(request) {
           });
         }
       } finally {
+        streamFinished = true;
         clearTimeout(timeoutHandle);
         if (request.signal) request.signal.removeEventListener("abort", onClientAbort);
         rateSlot.release();
@@ -207,6 +272,21 @@ export async function POST(request) {
       }
     },
     cancel() {
+      if (!streamFinished) {
+        logGeminiDiagnosticError(
+          new GeminiClientError(timedOut ? "TIMEOUT" : "STREAM_CANCELLED", timedOut ? 504 : 499),
+          {
+            provider: config.provider,
+            phase: "route_stream_cancel",
+            model: config.model,
+            errorCode: timedOut ? "TIMEOUT" : "STREAM_CANCELLED",
+            mappedCode: timedOut ? "TIMEOUT" : "STREAM_CANCELLED",
+            mappedStatus: timedOut ? 504 : 499,
+            timedOut: Boolean(timedOut),
+            secretValues: config.apiKey ? [config.apiKey] : [],
+          }
+        );
+      }
       controller.abort();
       clearTimeout(timeoutHandle);
       if (request.signal) request.signal.removeEventListener("abort", onClientAbort);

@@ -6,7 +6,7 @@
  */
 
 const PORTFOLIO_EN_REGEX =
-  /\b(?:mohamad|motaghi|mtj|portfolio|project|projects|skill|skills|tech|stack|experience|work|job|career|education|university|degree|contact|email|github|instagram|telegram|hire|resume|cv|denj)\b/i;
+  /\b(?:mohamad|mataji|mtj|portfolio|project|projects|skill|skills|tech|stack|experience|work|job|career|education|university|degree|contact|email|github|instagram|telegram|hire|resume|cv|denj)\b/i;
 
 const PORTFOLIO_FA_REGEX =
   /(محمد|متاجی|پورتفولیو|رزومه|پروژه|پروژه‌ها|مهارت|مهارت‌ها|فناوری|ابزار|تخصص|تجربه|سوابق|سابقه|کار|شغل|تحصیل|تحصیلات|دانشگاه|مدرک|تماس|ایمیل|گیت‌هاب|اینستاگرام|تلگرام|همکاری|دنج)/;
@@ -46,7 +46,7 @@ export function selectRelevantDomains(message) {
   const wantsExperience = /(experience|work|job|career|company|role|resume|cv|تجربه|سابقه|سوابق|شغل|کار|رزومه)/i.test(text);
   const wantsEducation = /(education|degree|university|study|academic|تحصیل|دانشگاه|مدرک|آکادمیک)/i.test(text);
   const wantsContact = /(contact|email|social|github|instagram|telegram|hire|reach|تماس|ایمیل|گیت‌هاب|اینستاگرام|تلگرام|ارتباط|همکاری)/i.test(text);
-  const wantsOverview = /(who is|about|mohamad|motaghi|portfolio|summary|introduce|کیست|درباره|محمد|متاجی|پورتفولیو|معرفی)/i.test(text);
+  const wantsOverview = /(who is|about|mohamad|mataji|portfolio|summary|introduce|کیست|درباره|محمد|متاجی|پورتفولیو|معرفی)/i.test(text);
 
   const anySpecific =
     wantsProjects || wantsSkills || wantsExperience || wantsEducation || wantsContact;
@@ -133,7 +133,7 @@ export async function buildPortfolioContext({ message, language = "fa", deps = {
 
   if (profile) {
     lines.push(
-      `Profile: Name=${sanitizeContextText(profile.fullName || (locale === "en" ? "Mohamad Motaghi" : "محمد متاجی"))}; Title=${sanitizeContextText(profile.title || "")}; Bio=${sanitizeContextText(profile.bio || "")}; Location=${sanitizeContextText(profile.location || "")}; AvailableForHire=${Boolean(profile.isAvailableForHire)}; PublicEmail=${sanitizeContextText(profile.email || "mohamadmtj3781@gmail.com")}`
+      `Profile: Name=${sanitizeContextText(profile.fullName || (locale === "en" ? "Mohamad Mataji" : "محمد متاجی"))}; Title=${sanitizeContextText(profile.title || "")}; Bio=${sanitizeContextText(profile.bio || "")}; Location=${sanitizeContextText(profile.location || "")}; AvailableForHire=${Boolean(profile.isAvailableForHire)}; PublicEmail=${sanitizeContextText(profile.email || "mohamadmtj3781@gmail.com")}`
     );
   }
 

@@ -289,7 +289,7 @@ export function AiAssistantWidget({ locale = "fa" }) {
               {isFa ? "دستیار هوشمند پورتفولیو" : "AI Portfolio Assistant"}
             </h2>
             <p className="text-[11px] text-text-secondary truncate">
-              {isFa ? "پاسخگویی بر اساس داده‌های منتشرشده" : "Session-only • Gemini Free Tier"}
+              {isFa ? "پاسخگویی بر اساس داده‌های منتشرشده" : "Session-only • Published portfolio data"}
             </p>
           </div>
         </div>

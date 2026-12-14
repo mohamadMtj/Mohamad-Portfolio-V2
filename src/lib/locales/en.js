@@ -13,8 +13,13 @@ export const en = {
   home: {
     hero: {
       eyebrow: "Engineering Portfolio",
-      title: "Mohamad Motaghi",
-      subtitle: "Full-Stack Developer | AI Engineering Enthusiast",
+      title: "Mohamad Mataji",
+      subtitle: "Full-Stack Developer | AI Agent Developer",
+      rotatingTitles: [
+        "AI Agent Developer",
+        "Website Designer",
+        "Generative AI Engineer",
+      ],
       description: "Focused on building scalable web systems, modular software architecture, and integrating AI into engineering workflows.",
       primaryCta: "Explore Projects",
       secondaryCta: "Get in Touch",
@@ -175,7 +180,7 @@ export const en = {
     badge: "فا",
   },
   footer: {
-    copyright: "© 2026 Mohamad Motaghi. All rights reserved.",
+    copyright: "© 2026 Mohamad Mataji. All rights reserved.",
   },
 };
 

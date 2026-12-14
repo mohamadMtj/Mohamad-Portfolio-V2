@@ -1,11 +1,12 @@
 import { getAiConfig } from "./ai.config.js";
 import { buildPortfolioContext } from "./ai.context.js";
+import { streamDeepSeekResponse } from "./ai.deepseek.js";
 import { streamGeminiResponse, GeminiClientError } from "./ai.gemini.js";
 
 /**
  * AI Portfolio Assistant Service (Server Only).
  * Handles request validation, language detection, system prompt assembly,
- * stateless Gemini streaming, and localized error mapping.
+ * stateless streaming (DeepSeek active default, switchable to Gemini), and localized error mapping.
  */
 
 const CONTROL_CHARS_REGEX = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g;
@@ -154,7 +155,7 @@ export function buildSystemInstructions({ language, classification, portfolioCon
   const targetLangName = language === "fa" ? "Persian (فارسی)" : "English";
 
   const baseRules = [
-    "You are the AI portfolio assistant for Mohamad Motaghi (Mohamad_MTJ).",
+    "You are the AI portfolio assistant for Mohamad Mataji (Mohamad_MTJ).",
     "Identity: You are an AI assistant representing Mohamad's public portfolio. Never claim to be Mohamad himself; when asked who or what you are, state clearly that you are an AI assistant.",
     `Language: Respond naturally and concisely in ${targetLangName}. Preserve technical terms, code snippets, and proper names/technologies without unnecessary translation.`,
     "Tools & Internet: You do NOT have live web search or current internet access. Never claim to browse the web. For time-sensitive general facts, briefly note that your knowledge may not reflect the latest updates.",
@@ -276,15 +277,27 @@ export async function prepareAiChatStream({
     },
   ];
 
-  const streamImpl = deps.streamGeminiResponse || streamGeminiResponse;
+  const useGemini =
+    config.provider === "gemini" ||
+    Boolean(deps.streamGeminiResponse) ||
+    Boolean(deps.geminiClientOverride);
+
+  const streamImpl =
+    deps.streamProviderResponse ||
+    (useGemini
+      ? deps.streamGeminiResponse || streamGeminiResponse
+      : deps.streamDeepSeekResponse || streamDeepSeekResponse);
+
   const stream = streamImpl({
     apiKey: config.apiKey,
     model: config.model,
+    baseUrl: config.baseUrl,
     systemInstruction,
     contents,
     maxOutputTokens: config.maxOutputTokens,
     abortSignal,
-    clientOverride: deps.geminiClientOverride || null,
+    ...(deps.geminiClientOverride ? { clientOverride: deps.geminiClientOverride } : {}),
+    ...(deps.deepSeekFetchImpl ? { fetchImpl: deps.deepSeekFetchImpl } : {}),
   });
 
   return { language, classification, stream };

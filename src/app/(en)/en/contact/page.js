@@ -7,16 +7,16 @@ import { MotionFadeIn } from "@/components/motion";
 import { getPublicProfileEmail, getPublicSocialLinks } from "@/modules/profile/profile.service";
 
 export const metadata = {
-  title: "Contact Me | Mohamad Motaghi",
+  title: "Contact Me | Mohamad Mataji",
   description:
-    "Direct contact channels and message form for software engineering inquiries, system architecture, and technical collaboration with Mohamad Motaghi.",
+    "Direct contact channels and message form for software engineering inquiries, system architecture, and technical collaboration with Mohamad Mataji.",
   alternates: {
     canonical: "/en/contact",
   },
   openGraph: {
-    title: "Contact Me | Mohamad Motaghi",
+    title: "Contact Me | Mohamad Mataji",
     description:
-      "Direct contact channels and message form for software engineering inquiries, system architecture, and technical collaboration with Mohamad Motaghi.",
+      "Direct contact channels and message form for software engineering inquiries, system architecture, and technical collaboration with Mohamad Mataji.",
     type: "website",
     url: "/en/contact",
   },

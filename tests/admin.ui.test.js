@@ -8,7 +8,7 @@ import {
 
 test("admin.ui - Navigation items integrity & dead route prevention", () => {
   assert.ok(Array.isArray(ADMIN_NAV_ITEMS), "ADMIN_NAV_ITEMS must be an array");
-  assert.equal(ADMIN_NAV_ITEMS.length, 8);
+  assert.equal(ADMIN_NAV_ITEMS.length, 9);
 
   const expectedNav = [
     { id: "dashboard", href: "/admin", icon: "dashboard" },
@@ -19,6 +19,7 @@ test("admin.ui - Navigation items integrity & dead route prevention", () => {
     { id: "messages", href: "/admin/messages", icon: "messages" },
     { id: "media", href: "/admin/media", icon: "media" },
     { id: "profile", href: "/admin/profile", icon: "profile" },
+    { id: "hero-titles", href: "/admin/hero-titles", icon: "heroTitles" },
   ];
 
   for (const expected of expectedNav) {
@@ -41,6 +42,7 @@ test("admin.ui - Route targets check", () => {
     "/admin/messages",
     "/admin/media",
     "/admin/profile",
+    "/admin/hero-titles",
   ];
   for (const item of ADMIN_NAV_ITEMS) {
     if (item.available) {

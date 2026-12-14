@@ -6,9 +6,9 @@ import { SetAlternateHref } from "@/components/common/SetAlternateHref";
 import { getPublishedProjects } from "@/modules/projects/projects.service";
 
 export const metadata = {
-  title: "Projects | Mohamad Motaghi",
+  title: "Projects | Mohamad Mataji",
   description:
-    "A showcase of engineered software systems and applications by Mohamad Motaghi.",
+    "A showcase of engineered software systems and applications by Mohamad Mataji.",
 };
 
 export default async function EnglishProjectsPage() {
