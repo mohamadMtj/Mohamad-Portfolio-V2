@@ -3,6 +3,7 @@ import {
   countRecentSubmissionsByEmail,
   hasDuplicateRecentSubmission,
 } from "./contact.repository.js";
+import { sendContactTelegramNotification } from "../../lib/telegram.js";
 
 /**
  * Contact Service (Business Logic Layer - Server Only)
@@ -189,9 +190,17 @@ export function validateContactInput(input) {
  *
  * @param {Object} input - Raw payload from client
  * @param {Object} [meta={}] - Request metadata (ipAddress, userAgent)
+ * @param {Object} [deps={}] - Optional dependency overrides for testing
  * @returns {Promise<{success: boolean, error?: string, fieldErrors?: Object, retryAfter?: number}>}
  */
-export async function submitContactMessage(input, meta = {}) {
+export async function submitContactMessage(input, meta = {}, deps = {}) {
+  const {
+    createContact = createContactMessageWithNotification,
+    countRecent = countRecentSubmissionsByEmail,
+    hasDuplicate = hasDuplicateRecentSubmission,
+    notifyTelegram = sendContactTelegramNotification,
+  } = deps;
+
   // 1. Honeypot Trap
   // If the hidden 'website' field is filled, silently discard without logging or storing.
   if (input && typeof input.website === "string" && input.website.trim().length > 0) {
@@ -222,7 +231,7 @@ export async function submitContactMessage(input, meta = {}) {
 
   // 4. Rate Limit Check (Database Tier)
   try {
-    const dbRecentCount = await countRecentSubmissionsByEmail(email, 15);
+    const dbRecentCount = await countRecent(email, 15);
     if (dbRecentCount >= MAX_SUBMISSIONS_PER_WINDOW) {
       return {
         success: false,
@@ -237,7 +246,7 @@ export async function submitContactMessage(input, meta = {}) {
 
   // 5. Duplicate Submission Check (Identical email + message within 2 minutes)
   try {
-    const isDuplicate = await hasDuplicateRecentSubmission(email, message, 2);
+    const isDuplicate = await hasDuplicate(email, message, 2);
     if (isDuplicate) {
       return {
         success: false,
@@ -254,7 +263,7 @@ export async function submitContactMessage(input, meta = {}) {
     const ipAddress = typeof meta.ipAddress === "string" ? meta.ipAddress.slice(0, 45) : null;
     const userAgent = typeof meta.userAgent === "string" ? meta.userAgent.slice(0, 500) : null;
 
-    await createContactMessageWithNotification({
+    const persisted = await createContact({
       name,
       email,
       phone,
@@ -266,6 +275,22 @@ export async function submitContactMessage(input, meta = {}) {
 
     // Record submission into in-memory rate limiter after successful persistence
     recordInMemorySubmission(email);
+
+    // 7. Best-effort Telegram notification after DB transaction commits
+    try {
+      const notifyResult = await notifyTelegram({
+        name,
+        email,
+        subject,
+        message,
+        createdAt: persisted?.createdAt ?? new Date(),
+      });
+      if (notifyResult && !notifyResult.sent && notifyResult.reason !== "MISSING_CONFIG") {
+        console.warn(`[contact][telegram] Delivery failed: ${notifyResult.reason}`);
+      }
+    } catch {
+      console.warn("[contact][telegram] Unexpected notification error");
+    }
 
     return { success: true };
   } catch (err) {
